@@ -1,0 +1,355 @@
+{
+  "active_theorem_environments": 34,
+  "target_theorem_environments": 33,
+  "unique_labelled_targets": 32,
+  "formal_statement_targets": 39,
+  "rows": [
+    {
+      "source": "sections/introduction.tex",
+      "line": 48,
+      "environment": "theorem",
+      "label": "thm:intro-frontier",
+      "status": "non-target descriptive statement",
+      "explanation": "Informal introductory restatement; formal target is thm:main."
+    },
+    {
+      "source": "sections/preliminaries.tex",
+      "line": 95,
+      "environment": "theorem",
+      "label": "thm:main",
+      "status": "proved",
+      "proofs": [
+        "frontier_proved",
+        "frontierSet_proved"
+      ]
+    },
+    {
+      "source": "sections/preliminaries.tex",
+      "line": 116,
+      "environment": "corollary",
+      "label": "cor:no-smallest-profile",
+      "status": "proved",
+      "proofs": [
+        "noSmallestProfile_proved"
+      ]
+    },
+    {
+      "source": "sections/sufficiency.tex",
+      "line": 50,
+      "environment": "theorem",
+      "label": "thm:additive-conditional-restart",
+      "status": "proved",
+      "proofs": [
+        "restart_proved"
+      ]
+    },
+    {
+      "source": "sections/sufficiency.tex",
+      "line": 69,
+      "environment": "lemma",
+      "label": "lem:summability-epoch",
+      "status": "proved",
+      "proofs": [
+        "summabilityEpoch_proved"
+      ]
+    },
+    {
+      "source": "sections/sufficiency.tex",
+      "line": 82,
+      "environment": "theorem",
+      "label": "thm:sufficiency",
+      "status": "proved",
+      "proofs": [
+        "sufficiency_proved",
+        "constructiveSufficiency_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 12,
+      "environment": "theorem",
+      "label": "thm:necessity",
+      "status": "proved",
+      "proofs": [
+        "necessity_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 47,
+      "environment": "lemma",
+      "label": "lem:deterministic-progress-obstruction",
+      "status": "proved",
+      "proofs": [
+        "progressObstruction_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 59,
+      "environment": "lemma",
+      "label": "lem:stochastic-energy-obstruction",
+      "status": "proved",
+      "proofs": [
+        "energyObstruction_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 73,
+      "environment": "corollary",
+      "label": "cor:step-lower-bound",
+      "status": "proved",
+      "proofs": [
+        "stepLowerBound_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 135,
+      "environment": "lemma",
+      "label": "lem:dyadic-epoch-ceiling",
+      "status": "proved",
+      "proofs": [
+        "epochCeiling_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 159,
+      "environment": "lemma",
+      "label": "lem:step-upper-bound",
+      "status": "proved",
+      "proofs": [
+        "stepUpperBound_proved"
+      ]
+    },
+    {
+      "source": "sections/necessity.tex",
+      "line": 169,
+      "environment": "lemma",
+      "label": "lem:energy-amplification",
+      "status": "proved",
+      "proofs": [
+        "energyAmplification_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 11,
+      "environment": "lemma",
+      "label": "lem:smooth-convex-interpolation",
+      "status": "proved",
+      "proofs": [
+        "smoothConvexInterpolation_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 33,
+      "environment": "lemma",
+      "label": "lem:one-step-inequality",
+      "status": "proved",
+      "proofs": [
+        "oneStep_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 137,
+      "environment": "lemma",
+      "label": "lem:deterministic-master-inequality",
+      "status": "proved",
+      "proofs": [
+        "deterministic_master_inequality"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 190,
+      "environment": "lemma",
+      "label": "lem:norm-martingale",
+      "status": "proved",
+      "proofs": [
+        "normMartingale_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 248,
+      "environment": "lemma",
+      "label": "lem:inner-product-martingale",
+      "status": "proved",
+      "proofs": [
+        "innerProductMartingale_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 315,
+      "environment": "lemma",
+      "label": "lem:terminal-inequality",
+      "status": "proved",
+      "proofs": [
+        "terminalInequality_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-1-conditional-restart.tex",
+      "line": 345,
+      "environment": "theorem",
+      "label": "(unlabelled)",
+      "status": "proved",
+      "proofs": [
+        "restart_proved"
+      ],
+      "explanation": "Appendix restatement of additive conditional restart."
+    },
+    {
+      "source": "sections/Appendix-B-2-global-radius.tex",
+      "line": 11,
+      "environment": "lemma",
+      "label": "lem:global-radius",
+      "status": "proved",
+      "proofs": [
+        "globalRadius_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-3-sufficiency-proof.tex",
+      "line": 12,
+      "environment": "lemma",
+      "label": "lem:schedule-calibration",
+      "status": "proved",
+      "proofs": [
+        "scheduleCalibration_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-3-sufficiency-proof.tex",
+      "line": 47,
+      "environment": "lemma",
+      "label": "lem:epoch-constants",
+      "status": "proved",
+      "proofs": [
+        "epochConstants_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-3-sufficiency-proof.tex",
+      "line": 98,
+      "environment": "lemma",
+      "label": "lem:within-epoch",
+      "status": "proved",
+      "proofs": [
+        "withinEpoch_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-3-sufficiency-proof.tex",
+      "line": 152,
+      "environment": "lemma",
+      "label": "lem:epoch-propagation",
+      "status": "proved",
+      "proofs": [
+        "epochPropagation_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-B-3-sufficiency-proof.tex",
+      "line": 207,
+      "environment": "lemma",
+      "label": "lem:sufficiency-prefix",
+      "status": "proved",
+      "proofs": [
+        "prefixAbsorption_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 15,
+      "environment": "lemma",
+      "label": "lem:appendix-flat-active-geometry",
+      "status": "proved",
+      "proofs": [
+        "flatGeometry_proved",
+        "flatApproximation_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 69,
+      "environment": "lemma",
+      "label": "lem:appendix-quartic-to-quadratic",
+      "status": "proved",
+      "proofs": [
+        "flatTransfer_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 124,
+      "environment": "lemma",
+      "label": "lem:appendix-marginal-flat-transfer",
+      "status": "proved",
+      "proofs": [
+        "marginalFlatTransfer_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 252,
+      "environment": "lemma",
+      "label": "lem:geometry-phi",
+      "status": "proved",
+      "proofs": [
+        "fixedWitnessGeometry_proved",
+        "fixedWitnessDerivative_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 274,
+      "environment": "lemma",
+      "label": "lem:deminishing-stepsize",
+      "status": "proved",
+      "proofs": [
+        "diminishingSteps_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 305,
+      "environment": "lemma",
+      "label": "lem:tolerance-bound",
+      "status": "proved",
+      "proofs": [
+        "toleranceBound_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 343,
+      "environment": "lemma",
+      "label": "lem:sub-block-algebra",
+      "status": "proved",
+      "proofs": [
+        "subBlockAlgebra_proved"
+      ]
+    },
+    {
+      "source": "sections/Appendix-C-auxiliary-results-necessity.tex",
+      "line": 379,
+      "environment": "lemma",
+      "label": "lem:block-noise-constraint",
+      "status": "proved",
+      "proofs": [
+        "blockNoise_proved"
+      ]
+    }
+  ],
+  "passed": true,
+  "provenance": "Inventory from the separately audited synchronized manuscript. Logical manuscript paths identify absent manuscript sources; verification checks recorded proof coverage, not the absent manuscript text.",
+  "recorded_proof_coverage_checked": true,
+  "manuscript_sources_reparsed": false
+}

@@ -1,0 +1,87 @@
+{
+  "all_production_theorems_audited": 442,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "target_statement_count_audited": 39,
+  "main_theorem_axiom_closures": {
+    "TimeUniformSGD.constructiveSufficiency_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.sufficiency_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.necessity_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.frontier_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.frontierSet_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.noSmallestProfile_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "frontier_target_reports": [
+    "TimeUniformSGD.SmallerProfile.exists_smaller_profile",
+    "TimeUniformSGD.constructiveSufficiency_proved",
+    "TimeUniformSGD.frontierSet_proved",
+    "TimeUniformSGD.frontier_proved",
+    "TimeUniformSGD.necessity_proved",
+    "TimeUniformSGD.noSmallestProfile_proved",
+    "TimeUniformSGD.sufficiency_proved"
+  ],
+  "sufficiency_target_reports": [
+    "TimeUniformSGD.Supermartingale.measure_all_le",
+    "TimeUniformSGD.confidenceAllocation_proved",
+    "TimeUniformSGD.constructiveSufficiency_proved",
+    "TimeUniformSGD.epochConstants_proved",
+    "TimeUniformSGD.epochPropagation_proved",
+    "TimeUniformSGD.globalRadius_proved",
+    "TimeUniformSGD.global_radius_process_bound",
+    "TimeUniformSGD.prefixAbsorption_proved",
+    "TimeUniformSGD.radiusFirstExit_isStoppingTime",
+    "TimeUniformSGD.radius_calibration",
+    "TimeUniformSGD.scheduleCalibration_proved",
+    "TimeUniformSGD.scheduleWellDefined_proved",
+    "TimeUniformSGD.sufficiency_proved",
+    "TimeUniformSGD.summabilityEpoch_proved",
+    "TimeUniformSGD.withinEpoch_proved"
+  ],
+  "necessity_target_reports": [
+    "TimeUniformSGD.blockNoise_proved",
+    "TimeUniformSGD.diminishingSteps_proved",
+    "TimeUniformSGD.energyAmplification_proved",
+    "TimeUniformSGD.energyObstruction_proved",
+    "TimeUniformSGD.epochCeiling_proved",
+    "TimeUniformSGD.fixedGaussian_exp_sq_exact",
+    "TimeUniformSGD.fixedWitnessGeometry_proved",
+    "TimeUniformSGD.flatGeometry_proved",
+    "TimeUniformSGD.flatTransfer_proved",
+    "TimeUniformSGD.marginalFlatTransfer_proved",
+    "TimeUniformSGD.necessity_proved",
+    "TimeUniformSGD.progressObstruction_proved",
+    "TimeUniformSGD.riccatiSummability_proved",
+    "TimeUniformSGD.stepLowerBound_proved",
+    "TimeUniformSGD.stepUpperBound_proved",
+    "TimeUniformSGD.subBlockAlgebra_proved",
+    "TimeUniformSGD.toleranceBound_proved"
+  ],
+  "passed": true
+}

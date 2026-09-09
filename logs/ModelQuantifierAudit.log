@@ -1,0 +1,325 @@
+TimeUniformSGD.sufficiency_proved.{u_1, u_2, u_3} : TimeUniformSGD.SufficiencyStatement.{u_1, u_2, u_3}
+TimeUniformSGD.constructiveSufficiency_proved.{u_1, u_2,
+  u_3} : TimeUniformSGD.ConstructiveSufficiencyStatement.{u_1, u_2, u_3}
+TimeUniformSGD.necessity_proved.{u_1, u_2, u_3} : TimeUniformSGD.NecessityStatement.{u_1, u_2, u_3}
+def TimeUniformSGD.SufficiencyStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h → TimeUniformSGD.DyadicSummable h → TimeUniformSGD.Achievable.{uE, uΩ, uSeed} h
+def TimeUniformSGD.ConstructiveSufficiencyStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h →
+    TimeUniformSGD.DyadicSummable h →
+      ∀ (L R σ : ℝ),
+        LT.lt.{0} 0 L →
+          LT.lt.{0} 0 R →
+            LT.lt.{0} 0 σ →
+              TimeUniformSGD.NonnegativeSchedule (TimeUniformSGD.dyadicSchedule h L R σ) ∧
+                ∀ (α : ℝ),
+                  LT.lt.{0} 0 α →
+                    LT.lt.{0} α 1 →
+                      ∃ C,
+                        TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} L R σ (TimeUniformSGD.dyadicSchedule h L R σ) α
+                          fun n => HMul.hMul.{0, 0, 0} C (TimeUniformSGD.cappedRate h n)
+def TimeUniformSGD.NecessityStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (L R σ : ℝ),
+  LT.lt.{0} 0 L →
+    LT.lt.{0} 0 R →
+      LT.lt.{0} 0 σ →
+        ∀ (α : ℝ),
+          LT.lt.{0} 0 α →
+            LT.lt.{0} α 1 →
+              ∀ (h : TimeUniformSGD.RateProfile),
+                TimeUniformSGD.AdmissibleProfile h →
+                  ∀ (η : TimeUniformSGD.Schedule),
+                    TimeUniformSGD.NonnegativeSchedule η →
+                      ∀ (b : TimeUniformSGD.Boundary),
+                        TimeUniformSGD.ValidBoundary.{uE, uΩ, uSeed} L R σ η α b →
+                          (∃ B,
+                              LT.lt.{0} 0 B ∧
+                                ∃ n₀,
+                                  ∀ (n : ℕ+),
+                                    LE.le.{0} n₀ n →
+                                      LE.le.{0} (b n) (HMul.hMul.{0, 0, 0} B (TimeUniformSGD.rateEnvelope h n))) →
+                            TimeUniformSGD.DyadicSummable h
+def TimeUniformSGD.Achievable.{uE, uΩ, uSeed} : TimeUniformSGD.RateProfile → Prop :=
+fun h =>
+  TimeUniformSGD.AdmissibleProfile h ∧
+    ∀ (L R σ : ℝ),
+      LT.lt.{0} 0 L →
+        LT.lt.{0} 0 R →
+          LT.lt.{0} 0 σ →
+            ∃ η,
+              TimeUniformSGD.NonnegativeSchedule η ∧
+                ∀ (α : ℝ),
+                  LT.lt.{0} 0 α →
+                    LT.lt.{0} α 1 →
+                      ∃ C,
+                        TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} L R σ η α fun n =>
+                          HMul.hMul.{0, 0, 0} C (TimeUniformSGD.cappedRate h n)
+def TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} : ℝ →
+  ℝ → ℝ → TimeUniformSGD.Schedule → ℝ → TimeUniformSGD.Boundary → Prop :=
+fun L R σ η α b =>
+  ∀ (P : TimeUniformSGD.ProblemInstance.{uE, uΩ, uSeed} L R σ),
+    LE.le.{0} (ENNReal.ofReal (HSub.hSub.{0, 0, 0} 1 α))
+      ((TimeUniformSGD.ProblemInstance.μ.{uE, uΩ, uSeed} P) (TimeUniformSGD.uniformEvent.{uE, uΩ, uSeed} P η b))
+def TimeUniformSGD.ValidBoundary.{uE, uΩ, uSeed} : ℝ →
+  ℝ → ℝ → TimeUniformSGD.Schedule → ℝ → TimeUniformSGD.Boundary → Prop :=
+fun L R σ η α b => TimeUniformSGD.PositiveBoundary b ∧ TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} L R σ η α b
+def TimeUniformSGD.uniformEvent.{u_1, u_2, u_3} : {L R σ : ℝ} →
+  (P : TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ) →
+    TimeUniformSGD.Schedule →
+      TimeUniformSGD.Boundary → Set.{u_2} (TimeUniformSGD.ProblemInstance.Ω.{u_1, u_2, u_3} P) :=
+fun {L R σ} P η b => setOf.{u_2} fun ω => ∀ (n : ℕ+), LE.le.{0} (TimeUniformSGD.gap.{u_1, u_2, u_3} P η (↑n) ω) (b n)
+structure TimeUniformSGD.ProblemInstance.{uE, uΩ, uSeed} (L R σ : ℝ) : Type (max (max (uE + 1) (uSeed + 1)) (uΩ + 1))
+number of parameters: 3
+fields:
+  TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} : Type uE
+  TimeUniformSGD.ProblemInstance.normed.{uE, uΩ,
+    uSeed} : NormedAddCommGroup.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.innerProduct.{uE, uΩ,
+    uSeed} : InnerProductSpace.{0, uE} ℝ (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.complete.{uE, uΩ,
+    uSeed} : CompleteSpace.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.measurableE.{uE, uΩ,
+    uSeed} : MeasurableSpace.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.borelE.{uE, uΩ,
+    uSeed} : BorelSpace.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.ambient.{uE, uΩ,
+    uSeed} : TimeUniformSGD.AmbientAllowed.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.objective.{uE, uΩ,
+    uSeed} : TimeUniformSGD.SmoothConvexObjective.{uE} (TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self) L
+  TimeUniformSGD.ProblemInstance.x0.{uE, uΩ, uSeed} : TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self
+  TimeUniformSGD.ProblemInstance.xstar.{uE, uΩ, uSeed} : TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self
+  TimeUniformSGD.ProblemInstance.minimizes.{uE, uΩ,
+    uSeed} : ∀ (x : TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self),
+      LE.le.{0}
+        (TimeUniformSGD.SmoothConvexObjective.f.{uE} (TimeUniformSGD.ProblemInstance.objective.{uE, uΩ, uSeed} self)
+          (TimeUniformSGD.ProblemInstance.xstar.{uE, uΩ, uSeed} self))
+        (TimeUniformSGD.SmoothConvexObjective.f.{uE} (TimeUniformSGD.ProblemInstance.objective.{uE, uΩ, uSeed} self) x)
+  TimeUniformSGD.ProblemInstance.initial_distance.{uE, uΩ,
+    uSeed} : LE.le.{0}
+      (norm.{uE}
+        (HSub.hSub.{uE, uE, uE} (TimeUniformSGD.ProblemInstance.x0.{uE, uΩ, uSeed} self)
+          (TimeUniformSGD.ProblemInstance.xstar.{uE, uΩ, uSeed} self)))
+      R
+  TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} : Type uΩ
+  TimeUniformSGD.ProblemInstance.measurableΩ.{uE, uΩ,
+    uSeed} : MeasurableSpace.{uΩ} (TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.μ.{uE, uΩ,
+    uSeed} : MeasureTheory.Measure.{uΩ} (TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.probability.{uE, uΩ,
+    uSeed} : MeasureTheory.IsProbabilityMeasure.{uΩ} (TimeUniformSGD.ProblemInstance.μ.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.Seed.{uE, uΩ, uSeed} : Type uSeed
+  TimeUniformSGD.ProblemInstance.measurableSeed.{uE, uΩ,
+    uSeed} : MeasurableSpace.{uSeed} (TimeUniformSGD.ProblemInstance.Seed.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ,
+    uSeed} : ℕ →
+      TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} self → TimeUniformSGD.ProblemInstance.Seed.{uE, uΩ, uSeed} self
+  TimeUniformSGD.ProblemInstance.seed_measurable.{uE, uΩ,
+    uSeed} : ∀ (t : ℕ), Measurable.{uΩ, uSeed} (TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ, uSeed} self t)
+  TimeUniformSGD.ProblemInstance.seed_independent.{uE, uΩ,
+    uSeed} : ProbabilityTheory.iIndepFun.{uΩ, 0, uSeed} (TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ, uSeed} self)
+      (TimeUniformSGD.ProblemInstance.μ.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.F.{uE, uΩ,
+    uSeed} : MeasureTheory.Filtration.{uΩ, 0} ℕ (TimeUniformSGD.ProblemInstance.measurableΩ.{uE, uΩ, uSeed} self)
+  TimeUniformSGD.ProblemInstance.pre_query.{uE, uΩ,
+    uSeed} : ∀ (t : ℕ),
+      Eq.{uΩ + 1} (↑(TimeUniformSGD.ProblemInstance.F.{uE, uΩ, uSeed} self) t)
+        (⨆ i,
+          MeasurableSpace.comap.{uΩ, uSeed} (TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ, uSeed} self ↑i)
+            (TimeUniformSGD.ProblemInstance.measurableSeed.{uE, uΩ, uSeed} self))
+  TimeUniformSGD.ProblemInstance.G.{uE, uΩ,
+    uSeed} : TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self →
+      TimeUniformSGD.ProblemInstance.Seed.{uE, uΩ, uSeed} self → TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self
+  TimeUniformSGD.ProblemInstance.query_measurable.{uE, uΩ,
+    uSeed} : ∀ (t : ℕ)
+      (q :
+        TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} self → TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self),
+      Measurable.{uΩ, uE} q →
+        Measurable.{uΩ, uE} fun ω =>
+          TimeUniformSGD.ProblemInstance.G.{uE, uΩ, uSeed} self (q ω)
+            (TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ, uSeed} self t ω)
+  TimeUniformSGD.ProblemInstance.noise.{uE, uΩ,
+    uSeed} : ∀ (t : ℕ)
+      (q :
+        TimeUniformSGD.ProblemInstance.Ω.{uE, uΩ, uSeed} self → TimeUniformSGD.ProblemInstance.E.{uE, uΩ, uSeed} self),
+      Measurable.{uΩ, uE} q →
+        TimeUniformSGD.ConditionalNoise.{uE, uΩ} (TimeUniformSGD.ProblemInstance.μ.{uE, uΩ, uSeed} self)
+          (↑(TimeUniformSGD.ProblemInstance.F.{uE, uΩ, uSeed} self) t) σ fun ω =>
+          HSub.hSub.{uE, uE, uE}
+            (TimeUniformSGD.ProblemInstance.G.{uE, uΩ, uSeed} self (q ω)
+              (TimeUniformSGD.ProblemInstance.ξ.{uE, uΩ, uSeed} self t ω))
+            (gradient.{0, uE}
+              (TimeUniformSGD.SmoothConvexObjective.f.{uE}
+                (TimeUniformSGD.ProblemInstance.objective.{uE, uΩ, uSeed} self))
+              (q ω))
+constructor:
+  TimeUniformSGD.ProblemInstance.mk.{uE, uΩ, uSeed} {L R σ : ℝ} (E : Type uE) [normed : NormedAddCommGroup.{uE} E]
+    [innerProduct : InnerProductSpace.{0, uE} ℝ E] [complete : CompleteSpace.{uE} E]
+    [measurableE : MeasurableSpace.{uE} E] [borelE : BorelSpace.{uE} E] (ambient : TimeUniformSGD.AmbientAllowed.{uE} E)
+    (objective : TimeUniformSGD.SmoothConvexObjective.{uE} E L) (x0 xstar : E)
+    (minimizes :
+      ∀ (x : E),
+        LE.le.{0} (TimeUniformSGD.SmoothConvexObjective.f.{uE} objective xstar)
+          (TimeUniformSGD.SmoothConvexObjective.f.{uE} objective x))
+    (initial_distance : LE.le.{0} (norm.{uE} (HSub.hSub.{uE, uE, uE} x0 xstar)) R) (Ω : Type uΩ)
+    [measurableΩ : MeasurableSpace.{uΩ} Ω] (μ : MeasureTheory.Measure.{uΩ} Ω)
+    [probability : MeasureTheory.IsProbabilityMeasure.{uΩ} μ] (Seed : Type uSeed)
+    [measurableSeed : MeasurableSpace.{uSeed} Seed] (ξ : ℕ → Ω → Seed)
+    (seed_measurable : ∀ (t : ℕ), Measurable.{uΩ, uSeed} (ξ t))
+    (seed_independent : ProbabilityTheory.iIndepFun.{uΩ, 0, uSeed} ξ μ)
+    (F : MeasureTheory.Filtration.{uΩ, 0} ℕ measurableΩ)
+    (pre_query : ∀ (t : ℕ), Eq.{uΩ + 1} (↑F t) (⨆ i, MeasurableSpace.comap.{uΩ, uSeed} (ξ ↑i) measurableSeed))
+    (G : E → Seed → E)
+    (query_measurable : ∀ (t : ℕ) (q : Ω → E), Measurable.{uΩ, uE} q → Measurable.{uΩ, uE} fun ω => G (q ω) (ξ t ω))
+    (noise :
+      ∀ (t : ℕ) (q : Ω → E),
+        Measurable.{uΩ, uE} q →
+          TimeUniformSGD.ConditionalNoise.{uE, uΩ} μ (↑F t) σ fun ω =>
+            HSub.hSub.{uE, uE, uE} (G (q ω) (ξ t ω))
+              (gradient.{0, uE} (TimeUniformSGD.SmoothConvexObjective.f.{uE} objective) (q ω))) :
+    TimeUniformSGD.ProblemInstance.{uE, uΩ, uSeed} L R σ
+def TimeUniformSGD.AmbientAllowed.{uE} : (E : Type uE) →
+  [inst : NormedAddCommGroup.{uE} E] → [InnerProductSpace.{0, uE} ℝ E] → Prop :=
+fun E [NormedAddCommGroup.{uE} E] [InnerProductSpace.{0, uE} ℝ E] =>
+  (∃ d,
+      Nonempty.{max 1 (uE + 1)}
+        (LinearIsometryEquiv.{0, 0, uE, 0} (RingHom.id.{0} ℝ) E (EuclideanSpace.{0, 0} ℝ (Fin ↑d)))) ∨
+    Nonempty.{max 1 (uE + 1)} (LinearIsometryEquiv.{0, 0, uE, 0} (RingHom.id.{0} ℝ) E ↥(lp.{0, 0} (fun x => ℝ) 2))
+structure TimeUniformSGD.SmoothConvexObjective.{uE} (E : Type uE) [NormedAddCommGroup.{uE} E]
+  [InnerProductSpace.{0, uE} ℝ E] [CompleteSpace.{uE} E] (L : ℝ) : Type uE
+number of parameters: 5
+fields:
+  TimeUniformSGD.SmoothConvexObjective.f.{uE} : E → ℝ
+  TimeUniformSGD.SmoothConvexObjective.convex.{uE} : ConvexOn.{0, uE, 0} ℝ Set.univ.{uE}
+      (TimeUniformSGD.SmoothConvexObjective.f.{uE} self)
+  TimeUniformSGD.SmoothConvexObjective.differentiable.{uE} : Differentiable.{0, uE, 0} ℝ
+      (TimeUniformSGD.SmoothConvexObjective.f.{uE} self)
+  TimeUniformSGD.SmoothConvexObjective.smooth.{uE} : ∀ (x y : E),
+      LE.le.{0}
+        (norm.{uE}
+          (HSub.hSub.{uE, uE, uE} (gradient.{0, uE} (TimeUniformSGD.SmoothConvexObjective.f.{uE} self) x)
+            (gradient.{0, uE} (TimeUniformSGD.SmoothConvexObjective.f.{uE} self) y)))
+        (HMul.hMul.{0, 0, 0} L (norm.{uE} (HSub.hSub.{uE, uE, uE} x y)))
+constructor:
+  TimeUniformSGD.SmoothConvexObjective.mk.{uE} {E : Type uE} [NormedAddCommGroup.{uE} E] [InnerProductSpace.{0, uE} ℝ E]
+    [CompleteSpace.{uE} E] {L : ℝ} (f : E → ℝ) (convex : ConvexOn.{0, uE, 0} ℝ Set.univ.{uE} f)
+    (differentiable : Differentiable.{0, uE, 0} ℝ f)
+    (smooth :
+      ∀ (x y : E),
+        LE.le.{0} (norm.{uE} (HSub.hSub.{uE, uE, uE} (gradient.{0, uE} f x) (gradient.{0, uE} f y)))
+          (HMul.hMul.{0, 0, 0} L (norm.{uE} (HSub.hSub.{uE, uE, uE} x y)))) :
+    TimeUniformSGD.SmoothConvexObjective.{uE} E L
+def TimeUniformSGD.ConditionalNoise.{uE, uΩ} : {E : Type uE} →
+  [inst : NormedAddCommGroup.{uE} E] →
+    [NormedSpace.{0, uE} ℝ E] →
+      {Ω : Type uΩ} →
+        [inst : MeasurableSpace.{uΩ} Ω] → MeasureTheory.Measure.{uΩ} Ω → MeasurableSpace.{uΩ} Ω → ℝ → (Ω → E) → Prop :=
+fun {E} [NormedAddCommGroup.{uE} E] [NormedSpace.{0, uE} ℝ E] {Ω} [MeasurableSpace.{uΩ} Ω] μ F σ Z =>
+  MeasureTheory.Integrable.{uE, uΩ} Z μ ∧
+    MeasureTheory.Integrable.{0, uΩ}
+        (fun ω => Real.exp (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{uE} (Z ω)) 2) (HPow.hPow.{0, 0, 0} σ 2)))
+        μ ∧
+      (MeasureTheory.condExp.{uΩ, uE} F μ Z =ᵐ[μ] fun x => 0) ∧
+        ∀ᵐ (ω : Ω) ∂μ,
+          LE.le.{0}
+            (MeasureTheory.condExp.{uΩ, 0} F μ
+              (fun ω =>
+                Real.exp (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{uE} (Z ω)) 2) (HPow.hPow.{0, 0, 0} σ 2)))
+              ω)
+            (Real.exp 1)
+def TimeUniformSGD.AdmissibleProfile : TimeUniformSGD.RateProfile → Prop :=
+fun h =>
+  (∀ (n : ℕ+), LT.lt.{0} 0 (h n)) ∧
+    (∃ n₀, ∀ (m n : ℕ+), LE.le.{0} n₀ m → LE.le.{0} m n → LE.le.{0} (h m) (h n)) ∧
+      Asymptotics.IsLittleO.{0, 0, 0} Filter.atTop.{0} h fun n => √↑↑n
+def TimeUniformSGD.DyadicSummable : TimeUniformSGD.RateProfile → Prop :=
+fun h => Summable.{0, 0} fun j => HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (h (TimeUniformSGD.dyadicIndex j)) 2)
+def TimeUniformSGD.FrontierStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h → (TimeUniformSGD.Achievable.{uE, uΩ, uSeed} h ↔ TimeUniformSGD.DyadicSummable h)
+def TimeUniformSGD.FrontierSetStatement.{uE, uΩ, uSeed} : Prop :=
+Eq.{1} (setOf.{0} fun h => TimeUniformSGD.Achievable.{uE, uΩ, uSeed} h)
+  (setOf.{0} fun h => TimeUniformSGD.AdmissibleProfile h ∧ TimeUniformSGD.DyadicSummable h)
+def TimeUniformSGD.NoSmallestProfileStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.Achievable.{uE, uΩ, uSeed} h →
+    ∃ g, TimeUniformSGD.Achievable.{uE, uΩ, uSeed} g ∧ Asymptotics.IsLittleO.{0, 0, 0} Filter.atTop.{0} g h
+@TimeUniformSGD.sgd_adapted.{u_1, u_2,
+    u_3} : ∀ {L R σ : ℝ} (P : TimeUniformSGD.ProblemInstance.{u_2, u_1, u_3} L R σ) (η : TimeUniformSGD.Schedule),
+  MeasureTheory.Adapted.{u_1, 0, u_2} (TimeUniformSGD.ProblemInstance.F.{u_2, u_1, u_3} P)
+    (TimeUniformSGD.sgd.{u_2, u_1, u_3} P η)
+@TimeUniformSGD.oracleNoise_conditional.{u_1, u_2,
+    u_3} : ∀ {L R σ : ℝ} (P : TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ) (η : TimeUniformSGD.Schedule)
+  (t : ℕ),
+  TimeUniformSGD.ConditionalNoise.{u_1, u_2} (TimeUniformSGD.ProblemInstance.μ.{u_1, u_2, u_3} P)
+    (↑(TimeUniformSGD.ProblemInstance.F.{u_1, u_2, u_3} P) t) σ (TimeUniformSGD.oracleNoise.{u_1, u_2, u_3} P η t)
+@TimeUniformSGD.ProblemInstance.seed_independent.{u_1, u_2,
+    u_3} : ∀ {L R σ : ℝ} (self : TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ),
+  ProbabilityTheory.iIndepFun.{u_2, 0, u_3} (TimeUniformSGD.ProblemInstance.ξ.{u_1, u_2, u_3} self)
+    (TimeUniformSGD.ProblemInstance.μ.{u_1, u_2, u_3} self)
+@TimeUniformSGD.ProblemInstance.pre_query.{u_1, u_2,
+    u_3} : ∀ {L R σ : ℝ} (self : TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ) (t : ℕ),
+  Eq.{u_2 + 1} (↑(TimeUniformSGD.ProblemInstance.F.{u_1, u_2, u_3} self) t)
+    (⨆ i,
+      MeasurableSpace.comap.{u_2, u_3} (TimeUniformSGD.ProblemInstance.ξ.{u_1, u_2, u_3} self ↑i)
+        (TimeUniformSGD.ProblemInstance.measurableSeed.{u_1, u_2, u_3} self))
+@TimeUniformSGD.ProblemInstance.query_measurable.{u_1, u_2,
+    u_3} : ∀ {L R σ : ℝ} (self : TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ) (t : ℕ)
+  (q : TimeUniformSGD.ProblemInstance.Ω.{u_1, u_2, u_3} self → TimeUniformSGD.ProblemInstance.E.{u_1, u_2, u_3} self),
+  Measurable.{u_2, u_1} q →
+    Measurable.{u_2, u_1} fun ω =>
+      TimeUniformSGD.ProblemInstance.G.{u_1, u_2, u_3} self (q ω)
+        (TimeUniformSGD.ProblemInstance.ξ.{u_1, u_2, u_3} self t ω)
+TimeUniformSGD.OracleMeasurabilityAudit.seeds_independent : ProbabilityTheory.iIndepFun.{0, 0, 0}
+  TimeUniformSGD.OracleMeasurabilityAudit.seed TimeUniformSGD.OracleMeasurabilityAudit.sampleMeasure
+TimeUniformSGD.OracleMeasurabilityAudit.evaluation_conditionalNoise : ∀ (t : ℕ) (q : ℝ → ℝ),
+  TimeUniformSGD.ConditionalNoise.{0, 0} TimeUniformSGD.OracleMeasurabilityAudit.sampleMeasure
+    (TimeUniformSGD.OracleMeasurabilityAudit.past t) 1 fun ω =>
+    TimeUniformSGD.OracleMeasurabilityAudit.oracle (q ω) (TimeUniformSGD.OracleMeasurabilityAudit.seed t ω)
+TimeUniformSGD.OracleMeasurabilityAudit.evaluation_not_past_measurable : ∀ (t : ℕ) (q : ℝ → ℝ),
+  ¬Measurable.{0, 0} fun ω =>
+      TimeUniformSGD.OracleMeasurabilityAudit.oracle (q ω) (TimeUniformSGD.OracleMeasurabilityAudit.seed t ω)
+'TimeUniformSGD.ProblemInstance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.ConditionalNoise' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.AmbientAllowed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.Achievable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.UniformCoverage' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.ValidBoundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.uniformEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.SufficiencyStatement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.NecessityStatement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.FrontierStatement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.FrontierSetStatement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'TimeUniformSGD.NoSmallestProfileStatement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def ModelQuantifierAudit.AchievableExpanded.{uE, uΩ, uSeed} : (ℕ+ → ℝ) → Prop :=
+fun h =>
+  ((∀ (n : ℕ+), LT.lt.{0} 0 (h n)) ∧
+      (∃ n₀, ∀ (m n : ℕ+), LE.le.{0} n₀ m → LE.le.{0} m n → LE.le.{0} (h m) (h n)) ∧
+        Asymptotics.IsLittleO.{0, 0, 0} Filter.atTop.{0} h fun n => √↑↑n) ∧
+    ∀ (L R σ : ℝ),
+      LT.lt.{0} 0 L →
+        LT.lt.{0} 0 R →
+          LT.lt.{0} 0 σ →
+            ∃ η,
+              (∀ (t : ℕ), LE.le.{0} 0 (η t)) ∧
+                ∀ (α : ℝ),
+                  LT.lt.{0} 0 α →
+                    LT.lt.{0} α 1 →
+                      ∃ C,
+                        ∀ (P : ProblemInstance.{uE, uΩ, uSeed} L R σ),
+                          LE.le.{0} (ENNReal.ofReal (HSub.hSub.{0, 0, 0} 1 α))
+                            ((ProblemInstance.μ.{uE, uΩ, uSeed} P)
+                              (setOf.{uΩ} fun ω =>
+                                ∀ (n : ℕ+),
+                                  LE.le.{0}
+                                    (HSub.hSub.{0, 0, 0}
+                                      (SmoothConvexObjective.f.{uE} (ProblemInstance.objective.{uE, uΩ, uSeed} P)
+                                        (sgd.{uE, uΩ, uSeed} P η (↑n) ω))
+                                      (SmoothConvexObjective.f.{uE} (ProblemInstance.objective.{uE, uΩ, uSeed} P)
+                                        (ProblemInstance.xstar.{uE, uΩ, uSeed} P)))
+                                    (HMul.hMul.{0, 0, 0} C (min.{0} 1 (HDiv.hDiv.{0, 0, 0} (h n) √↑↑n)))))
+theorem ModelQuantifierAudit.achievable_expansion.{uE, uΩ, uSeed} : ∀ (h : RateProfile),
+  Achievable.{uE, uΩ, uSeed} h ↔ AchievableExpanded.{uE, uΩ, uSeed} h :=
+⋯
+'ModelQuantifierAudit.achievable_expansion' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

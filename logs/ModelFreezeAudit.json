@@ -1,0 +1,158 @@
+{
+  "production_modules_matching_audited_hashes": 80,
+  "frozen_paths": [
+    "TimeUniformSGD.lean",
+    "TimeUniformSGD/Audit/BoundaryConventions.lean",
+    "TimeUniformSGD/Audit/ConditionalMoments.lean",
+    "TimeUniformSGD/Audit/OracleMeasurability.lean",
+    "TimeUniformSGD/Basic/Hilbert.lean",
+    "TimeUniformSGD/Basic/ProfileLimits.lean",
+    "TimeUniformSGD/Basic/Profiles.lean",
+    "TimeUniformSGD/Basic/Separability.lean",
+    "TimeUniformSGD/Basic/StepSums.lean",
+    "TimeUniformSGD/Frontier.lean",
+    "TimeUniformSGD/FrontierProof.lean",
+    "TimeUniformSGD/Necessity/AmplificationProof.lean",
+    "TimeUniformSGD/Necessity/BlockAverages.lean",
+    "TimeUniformSGD/Necessity/BlockNoise.lean",
+    "TimeUniformSGD/Necessity/Context.lean",
+    "TimeUniformSGD/Necessity/DiminishingSteps.lean",
+    "TimeUniformSGD/Necessity/EnergyAmplification.lean",
+    "TimeUniformSGD/Necessity/EnergyObstruction.lean",
+    "TimeUniformSGD/Necessity/EpochCeiling.lean",
+    "TimeUniformSGD/Necessity/EpochCeilingProof.lean",
+    "TimeUniformSGD/Necessity/EpochEnvelope.lean",
+    "TimeUniformSGD/Necessity/EpochGrowth.lean",
+    "TimeUniformSGD/Necessity/EpochProbability.lean",
+    "TimeUniformSGD/Necessity/EpochScales.lean",
+    "TimeUniformSGD/Necessity/FixedGaussian.lean",
+    "TimeUniformSGD/Necessity/FlatObjective.lean",
+    "TimeUniformSGD/Necessity/FlatTransfer.lean",
+    "TimeUniformSGD/Necessity/GaussianBlocks.lean",
+    "TimeUniformSGD/Necessity/GaussianMills.lean",
+    "TimeUniformSGD/Necessity/GaussianMoments.lean",
+    "TimeUniformSGD/Necessity/GaussianNoise.lean",
+    "TimeUniformSGD/Necessity/GaussianProduct.lean",
+    "TimeUniformSGD/Necessity/GaussianSequence.lean",
+    "TimeUniformSGD/Necessity/GaussianSmallBall.lean",
+    "TimeUniformSGD/Necessity/GaussianWitness.lean",
+    "TimeUniformSGD/Necessity/LiftedReal.lean",
+    "TimeUniformSGD/Necessity/LinearGaussian.lean",
+    "TimeUniformSGD/Necessity/MarginalTransfer.lean",
+    "TimeUniformSGD/Necessity/NecessityProof.lean",
+    "TimeUniformSGD/Necessity/NormalQuantile.lean",
+    "TimeUniformSGD/Necessity/Obstructions.lean",
+    "TimeUniformSGD/Necessity/Progress.lean",
+    "TimeUniformSGD/Necessity/Riccati.lean",
+    "TimeUniformSGD/Necessity/StepLower.lean",
+    "TimeUniformSGD/Necessity/StepUpper.lean",
+    "TimeUniformSGD/Necessity/SubBlocks.lean",
+    "TimeUniformSGD/Necessity/SublevelGeometry.lean",
+    "TimeUniformSGD/Necessity/Theorem.lean",
+    "TimeUniformSGD/Necessity/ZeroNoiseWitness.lean",
+    "TimeUniformSGD/NoSmallestProfile.lean",
+    "TimeUniformSGD/Optimization/Barycentric.lean",
+    "TimeUniformSGD/Optimization/Interpolation.lean",
+    "TimeUniformSGD/Optimization/Master.lean",
+    "TimeUniformSGD/Optimization/Objective.lean",
+    "TimeUniformSGD/Optimization/OneStep.lean",
+    "TimeUniformSGD/Optimization/SGD.lean",
+    "TimeUniformSGD/Probability/AdaptedProcess.lean",
+    "TimeUniformSGD/Probability/ConditionalNoise.lean",
+    "TimeUniformSGD/Probability/Coverage.lean",
+    "TimeUniformSGD/Probability/DirectionalMGF.lean",
+    "TimeUniformSGD/Probability/ExponentialBounds.lean",
+    "TimeUniformSGD/Probability/ExponentialSupermartingale.lean",
+    "TimeUniformSGD/Probability/GlobalRadius.lean",
+    "TimeUniformSGD/Probability/InnerProductMartingale.lean",
+    "TimeUniformSGD/Probability/Localization.lean",
+    "TimeUniformSGD/Probability/NormMartingale.lean",
+    "TimeUniformSGD/Probability/Oracle.lean",
+    "TimeUniformSGD/Probability/Restart.lean",
+    "TimeUniformSGD/Probability/TerminalInequality.lean",
+    "TimeUniformSGD/Probability/TerminalWeights.lean",
+    "TimeUniformSGD/Profiles/RunningMaximum.lean",
+    "TimeUniformSGD/Profiles/SlowWeights.lean",
+    "TimeUniformSGD/Profiles/SmallerProfile.lean",
+    "TimeUniformSGD/Profiles/SmallerSequence.lean",
+    "TimeUniformSGD/Sufficiency/EpochBounds.lean",
+    "TimeUniformSGD/Sufficiency/Prefix.lean",
+    "TimeUniformSGD/Sufficiency/Propagation.lean",
+    "TimeUniformSGD/Sufficiency/Schedule.lean",
+    "TimeUniformSGD/Sufficiency/Theorem.lean",
+    "TimeUniformSGD/Sufficiency/WithinEpoch.lean"
+  ],
+  "definition_and_expansion_axioms": {
+    "TimeUniformSGD.ProblemInstance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.ConditionalNoise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.AmbientAllowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.Achievable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.UniformCoverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.ValidBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.uniformEvent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.SufficiencyStatement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.NecessityStatement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.FrontierStatement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.FrontierSetStatement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TimeUniformSGD.NoSmallestProfileStatement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ModelQuantifierAudit.achievable_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "achievable_expansion_kernel_checked_by_definitional_reflexivity": true,
+  "manuscript_manifest_sha256": "a5b9ac7f3d8bb0ad19222c638eac7644a2e3abd607dc0b22c8df43f022859c7c",
+  "G9": "resolved; see docs/NotationAudit.md",
+  "G3": "resolved: explicit revised source predicate; complete written correspondence audit",
+  "frontier_assembly_performed": true,
+  "passed": true
+}

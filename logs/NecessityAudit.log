@@ -1,0 +1,129 @@
+def TimeUniformSGD.NecessityStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (L R σ : ℝ),
+  LT.lt.{0} 0 L →
+    LT.lt.{0} 0 R →
+      LT.lt.{0} 0 σ →
+        ∀ (α : ℝ),
+          LT.lt.{0} 0 α →
+            LT.lt.{0} α 1 →
+              ∀ (h : TimeUniformSGD.RateProfile),
+                TimeUniformSGD.AdmissibleProfile h →
+                  ∀ (η : TimeUniformSGD.Schedule),
+                    TimeUniformSGD.NonnegativeSchedule η →
+                      ∀ (b : TimeUniformSGD.Boundary),
+                        TimeUniformSGD.ValidBoundary.{uE, uΩ, uSeed} L R σ η α b →
+                          (∃ B,
+                              LT.lt.{0} 0 B ∧
+                                ∃ n₀,
+                                  ∀ (n : ℕ+),
+                                    LE.le.{0} n₀ n →
+                                      LE.le.{0} (b n) (HMul.hMul.{0, 0, 0} B (TimeUniformSGD.rateEnvelope h n))) →
+                            TimeUniformSGD.DyadicSummable h
+TimeUniformSGD.necessity_proved.{u_1, u_2, u_3} : TimeUniformSGD.NecessityStatement.{u_1, u_2, u_3}
+@TimeUniformSGD.fixedGaussianInstance.{u_1, u_2,
+    u_3} : {L R σ : ℝ} →
+  LT.lt.{0} 0 L → LT.lt.{0} 0 R → LT.lt.{0} 0 σ → TimeUniformSGD.ProblemInstance.{u_1, u_2, u_3} L R σ
+def TimeUniformSGD.NecessityHypotheses.{uE, uΩ, uSeed} : TimeUniformSGD.RateProfile →
+  ℝ → ℝ → ℝ → ℝ → TimeUniformSGD.Schedule → TimeUniformSGD.Boundary → ℝ → ℕ+ → Prop :=
+fun h L R σ α η b B n₀ =>
+  0 < L ∧
+    0 < R ∧
+      0 < σ ∧
+        0 < α ∧
+          α < 1 ∧
+            TimeUniformSGD.AdmissibleProfile h ∧
+              TimeUniformSGD.NonnegativeSchedule η ∧
+                TimeUniformSGD.ValidBoundary L R σ η α b ∧
+                  0 < B ∧ ∀ (n : ℕ+), n₀ ≤ n → b n ≤ B * TimeUniformSGD.rateEnvelope h n
+def TimeUniformSGD.ValidBoundary.{uE, uΩ, uSeed} : ℝ →
+  ℝ → ℝ → TimeUniformSGD.Schedule → ℝ → TimeUniformSGD.Boundary → Prop :=
+fun L R σ η α b => TimeUniformSGD.PositiveBoundary b ∧ TimeUniformSGD.UniformCoverage L R σ η α b
+def TimeUniformSGD.uniformEvent.{u_1, u_2, u_3} : {L R σ : ℝ} →
+  (P : TimeUniformSGD.ProblemInstance L R σ) → TimeUniformSGD.Schedule → TimeUniformSGD.Boundary → Set P.Ω :=
+fun {L R σ} P η b => {ω | ∀ (n : ℕ+), TimeUniformSGD.gap P η (↑n) ω ≤ b n}
+def TimeUniformSGD.NonnegativeSchedule : TimeUniformSGD.Schedule → Prop :=
+fun η => ∀ (t : ℕ), 0 ≤ η t
+def TimeUniformSGD.AdmissibleProfile : TimeUniformSGD.RateProfile → Prop :=
+fun h => (∀ (n : ℕ+), 0 < h n) ∧ (∃ n₀, ∀ (m n : ℕ+), n₀ ≤ m → m ≤ n → h m ≤ h n) ∧ h =o[Filter.atTop] fun n => √↑↑n
+def TimeUniformSGD.fixedGaussianVariance : ℝ → NNReal :=
+fun σ => NNReal.mk (TimeUniformSGD.gaussianVarianceFactor * σ ^ 2) ⋯
+def TimeUniformSGD.gaussianVarianceFactor : ℝ :=
+(1 - Real.exp (-2)) / 2
+def TimeUniformSGD.ceilingConstant : ℝ :=
+800 / (TimeUniformSGD.gaussianVarianceFactor * (Real.log 2 / 4))
+def TimeUniformSGD.BlockNoiseStatement.{uΩ} : Prop :=
+∀ (L R σ : ℝ),
+  0 < L →
+    0 < R →
+      0 < σ →
+        ∀ (η : TimeUniformSGD.Schedule),
+          TimeUniformSGD.NonnegativeSchedule η →
+            ∀ (b : TimeUniformSGD.Boundary) (ε β : ℝ),
+              0 < ε →
+                0 < β →
+                  β ^ 2 = TimeUniformSGD.sublevelRadiusSq L R ε →
+                    ∀ (j : ℕ),
+                      (∀ (n : ℕ+),
+                          TimeUniformSGD.dyadicTime j ≤ ↑n → ↑n ≤ TimeUniformSGD.dyadicTime (j + 1) → b n ≤ ε) →
+                        ∀
+                          (p :
+                            TimeUniformSGD.GreedyMassPartition η (TimeUniformSGD.blockThreshold L R β)
+                              (TimeUniformSGD.dyadicTime j) (TimeUniformSGD.dyadicTime (j + 1))),
+                          ProbabilityTheory.iIndepFun
+                              (fun k => TimeUniformSGD.gaussianBlockSum η (Finset.Ico (p.cut ↑k) (p.cut (↑k + 1))))
+                              (TimeUniformSGD.gaussianSequenceMeasure (TimeUniformSGD.fixedGaussianVariance σ)) ∧
+                            (∀ (k : Fin p.count),
+                                ProbabilityTheory.HasLaw
+                                  (TimeUniformSGD.gaussianBlockSum η (Finset.Ico (p.cut ↑k) (p.cut (↑k + 1))))
+                                  (ProbabilityTheory.gaussianReal 0
+                                    (TimeUniformSGD.gaussianBlockVariance η (TimeUniformSGD.fixedGaussianVariance σ)
+                                      (Finset.Ico (p.cut ↑k) (p.cut (↑k + 1)))))
+                                  (TimeUniformSGD.gaussianSequenceMeasure (TimeUniformSGD.fixedGaussianVariance σ))) ∧
+                              (∀ (k : Fin p.count),
+                                  TimeUniformSGD.gaussianVarianceFactor * σ ^ 2 *
+                                        TimeUniformSGD.blockThreshold L R β ^ 2 /
+                                      ↑(p.cut (↑k + 1) - p.cut ↑k) ≤
+                                    ↑(TimeUniformSGD.gaussianBlockVariance η (TimeUniformSGD.fixedGaussianVariance σ)
+                                        (Finset.Ico (p.cut ↑k) (p.cut (↑k + 1))))) ∧
+                                TimeUniformSGD.fixedGaussianSuccess L R η b ⊆
+                                  ⋂ k,
+                                    {ω |
+                                      |TimeUniformSGD.gaussianBlockSum η (Finset.Ico (p.cut ↑k) (p.cut (↑k + 1))) ω| ≤
+                                        4 * β}
+def TimeUniformSGD.EnergyAmplificationStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile) (L R σ α : ℝ) (η : TimeUniformSGD.Schedule) (b : TimeUniformSGD.Boundary) (B : ℝ)
+  (n₀ : ℕ+),
+  TimeUniformSGD.NecessityHypotheses h L R σ α η b B n₀ →
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (J : ℕ),
+        m < J →
+          (2 - √2) * TimeUniformSGD.dyadicEnergy η m +
+              (√2 - 1) ^ 2 * (TimeUniformSGD.normalQuantile α ^ 4 * σ ^ 4 / (2 ^ 12 * B ^ 2)) *
+                ∑ j ∈ Finset.Ico (m + 1) J, TimeUniformSGD.dyadicEnergy η j ^ 2 / TimeUniformSGD.epochProfile h j ^ 2 ≤
+            TimeUniformSGD.dyadicEnergy η J
+def TimeUniformSGD.RiccatiSummabilityStatement : Prop :=
+∀ (Q h : ℕ → ℝ),
+  (∀ (j : ℕ), 0 < h j) →
+    ∀ (κ a : ℝ),
+      0 < κ →
+        0 < a →
+          ∀ (m : ℕ),
+            (∀ (J : ℕ), m < J → a + κ * ∑ j ∈ Finset.Ico (m + 1) J, Q j ^ 2 / h j ^ 2 ≤ Q J) →
+              (∃ C, ∀ᶠ (J : ℕ) in Filter.atTop, Q J ≤ C * h J ^ 2 / ↑J) → Summable fun j => 1 / h j ^ 2
+'TimeUniformSGD.flatGeometry_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.fixedWitnessGeometry_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.flatTransfer_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.marginalFlatTransfer_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.progressObstruction_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.energyObstruction_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.stepLowerBound_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.fixedGaussian_exp_sq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.diminishingSteps_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.toleranceBound_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.subBlockAlgebra_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.blockNoise_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.epochCeiling_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.stepUpperBound_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.energyAmplification_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.riccatiSummability_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.necessity_proved' depends on axioms: [propext, Classical.choice, Quot.sound]

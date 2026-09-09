@@ -1,0 +1,2 @@
+27 original proposition definitions unchanged; 12 new statements; 442 theorem declarations; 80 modules reachable; 80 production file hashes unchanged.
+Run lake build and lake env lean reconnaissance/ProofAudit.lean to check proof terms.

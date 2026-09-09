@@ -1,0 +1,4 @@
+Command: lake build
+Exit status: 0
+Build completed successfully (3208 jobs).
+Summary only; routine progress and lint warnings omitted.

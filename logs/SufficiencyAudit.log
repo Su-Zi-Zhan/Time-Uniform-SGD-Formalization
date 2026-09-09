@@ -1,0 +1,244 @@
+def TimeUniformSGD.GlobalRadiusStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (L R σ : ℝ),
+  0 < L →
+    0 < R →
+      0 < σ →
+        ∀ (P : TimeUniformSGD.ProblemInstance L R σ) (η : TimeUniformSGD.Schedule),
+          (∀ (t : ℕ), 0 ≤ η t ∧ η t ≤ 1 / (2 * L)) →
+            (Summable fun t => η t ^ 2) →
+              ∀ (β : ℝ),
+                0 < β →
+                  β < 1 →
+                    ENNReal.ofReal (1 - β) ≤
+                      P.μ
+                        {ω |
+                          ∀ (t : ℕ),
+                            TimeUniformSGD.sqDistance (TimeUniformSGD.sgd P η t ω) P.xstar ≤
+                              TimeUniformSGD.radiusConstant R σ (∑' (t : ℕ), η t ^ 2) (sSup (Set.range η)) β}
+'TimeUniformSGD.globalRadius_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.radius_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.Supermartingale.measure_all_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.radiusFirstExit_isStoppingTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.global_radius_process_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TimeUniformSGD.ConstructiveSufficiencyStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h →
+    TimeUniformSGD.DyadicSummable h →
+      ∀ (L R σ : ℝ),
+        LT.lt.{0} 0 L →
+          LT.lt.{0} 0 R →
+            LT.lt.{0} 0 σ →
+              TimeUniformSGD.NonnegativeSchedule (TimeUniformSGD.dyadicSchedule h L R σ) ∧
+                ∀ (α : ℝ),
+                  LT.lt.{0} 0 α →
+                    LT.lt.{0} α 1 →
+                      ∃ C,
+                        TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} L R σ (TimeUniformSGD.dyadicSchedule h L R σ) α
+                          fun n => HMul.hMul.{0, 0, 0} C (TimeUniformSGD.cappedRate h n)
+def TimeUniformSGD.SufficiencyStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h → TimeUniformSGD.DyadicSummable h → TimeUniformSGD.Achievable.{uE, uΩ, uSeed} h
+def TimeUniformSGD.Achievable.{uE, uΩ, uSeed} : TimeUniformSGD.RateProfile → Prop :=
+fun h =>
+  TimeUniformSGD.AdmissibleProfile h ∧
+    ∀ (L R σ : ℝ),
+      0 < L →
+        0 < R →
+          0 < σ →
+            ∃ η,
+              TimeUniformSGD.NonnegativeSchedule η ∧
+                ∀ (α : ℝ),
+                  0 < α →
+                    α < 1 → ∃ C, TimeUniformSGD.UniformCoverage L R σ η α fun n => C * TimeUniformSGD.cappedRate h n
+def TimeUniformSGD.UniformCoverage.{uE, uΩ, uSeed} : ℝ →
+  ℝ → ℝ → TimeUniformSGD.Schedule → ℝ → TimeUniformSGD.Boundary → Prop :=
+fun L R σ η α b =>
+  ∀ (P : TimeUniformSGD.ProblemInstance L R σ), ENNReal.ofReal (1 - α) ≤ P.μ (TimeUniformSGD.uniformEvent P η b)
+def TimeUniformSGD.uniformEvent.{u_1, u_2, u_3} : {L R σ : ℝ} →
+  (P : TimeUniformSGD.ProblemInstance L R σ) → TimeUniformSGD.Schedule → TimeUniformSGD.Boundary → Set P.Ω :=
+fun {L R σ} P η b => {ω | ∀ (n : ℕ+), TimeUniformSGD.gap P η (↑n) ω ≤ b n}
+def TimeUniformSGD.dyadicSchedule : TimeUniformSGD.RateProfile → ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun h L R σ t =>
+  if t < TimeUniformSGD.dyadicTime (TimeUniformSGD.firstActiveEpoch h L R σ) then 0
+  else TimeUniformSGD.epochStep h R σ (Nat.log 2 t)
+def TimeUniformSGD.sufficiencyEvent.{u_1, u_2, u_3} : {L R σ : ℝ} →
+  (P : TimeUniformSGD.ProblemInstance L R σ) → TimeUniformSGD.RateProfile → ℝ → Set P.Ω :=
+fun {L R σ} P h α =>
+  {ω |
+      ∀ (t : ℕ),
+        TimeUniformSGD.sqDistance (TimeUniformSGD.sgd P (TimeUniformSGD.dyadicSchedule h L R σ) t ω) P.xstar ≤
+          81 / 4 * R ^ 2 * Real.log (4 / α)} ∩
+    ⋂ k, TimeUniformSGD.epochRestartEvent P h α (TimeUniformSGD.firstActiveEpoch h L R σ + k)
+structure TimeUniformSGD.ProblemInstance.{uE, uΩ, uSeed} (L R σ : ℝ) : Type (max (max (uE + 1) (uSeed + 1)) (uΩ + 1))
+number of parameters: 3
+fields:
+  TimeUniformSGD.ProblemInstance.E : Type uE
+  TimeUniformSGD.ProblemInstance.normed : NormedAddCommGroup self.E
+  TimeUniformSGD.ProblemInstance.innerProduct : InnerProductSpace ℝ self.E
+  TimeUniformSGD.ProblemInstance.complete : CompleteSpace self.E
+  TimeUniformSGD.ProblemInstance.measurableE : MeasurableSpace self.E
+  TimeUniformSGD.ProblemInstance.borelE : BorelSpace self.E
+  TimeUniformSGD.ProblemInstance.ambient : TimeUniformSGD.AmbientAllowed self.E
+  TimeUniformSGD.ProblemInstance.objective : TimeUniformSGD.SmoothConvexObjective self.E L
+  TimeUniformSGD.ProblemInstance.x0 : self.E
+  TimeUniformSGD.ProblemInstance.xstar : self.E
+  TimeUniformSGD.ProblemInstance.minimizes : ∀ (x : self.E), self.objective.f self.xstar ≤ self.objective.f x
+  TimeUniformSGD.ProblemInstance.initial_distance : ‖self.x0 - self.xstar‖ ≤ R
+  TimeUniformSGD.ProblemInstance.Ω : Type uΩ
+  TimeUniformSGD.ProblemInstance.measurableΩ : MeasurableSpace self.Ω
+  TimeUniformSGD.ProblemInstance.μ : MeasureTheory.Measure self.Ω
+  TimeUniformSGD.ProblemInstance.probability : MeasureTheory.IsProbabilityMeasure self.μ
+  TimeUniformSGD.ProblemInstance.Seed : Type uSeed
+  TimeUniformSGD.ProblemInstance.measurableSeed : MeasurableSpace self.Seed
+  TimeUniformSGD.ProblemInstance.ξ : ℕ → self.Ω → self.Seed
+  TimeUniformSGD.ProblemInstance.seed_measurable : ∀ (t : ℕ), Measurable (self.ξ t)
+  TimeUniformSGD.ProblemInstance.seed_independent : ProbabilityTheory.iIndepFun self.ξ self.μ
+  TimeUniformSGD.ProblemInstance.F : MeasureTheory.Filtration ℕ self.measurableΩ
+  TimeUniformSGD.ProblemInstance.pre_query : ∀ (t : ℕ),
+      ↑self.F t = ⨆ i, MeasurableSpace.comap (self.ξ ↑i) self.measurableSeed
+  TimeUniformSGD.ProblemInstance.G : self.E → self.Seed → self.E
+  TimeUniformSGD.ProblemInstance.query_measurable : ∀ (t : ℕ) (q : self.Ω → self.E),
+      Measurable q → Measurable fun ω => self.G (q ω) (self.ξ t ω)
+  TimeUniformSGD.ProblemInstance.noise : ∀ (t : ℕ) (q : self.Ω → self.E),
+      Measurable q →
+        TimeUniformSGD.ConditionalNoise self.μ (↑self.F t) σ fun ω =>
+          self.G (q ω) (self.ξ t ω) - gradient self.objective.f (q ω)
+constructor:
+  TimeUniformSGD.ProblemInstance.mk.{uE, uΩ, uSeed} {L R σ : ℝ} (E : Type uE) [normed : NormedAddCommGroup E]
+    [innerProduct : InnerProductSpace ℝ E] [complete : CompleteSpace E] [measurableE : MeasurableSpace E]
+    [borelE : BorelSpace E] (ambient : TimeUniformSGD.AmbientAllowed E)
+    (objective : TimeUniformSGD.SmoothConvexObjective E L) (x0 xstar : E)
+    (minimizes : ∀ (x : E), objective.f xstar ≤ objective.f x) (initial_distance : ‖x0 - xstar‖ ≤ R) (Ω : Type uΩ)
+    [measurableΩ : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [probability : MeasureTheory.IsProbabilityMeasure μ]
+    (Seed : Type uSeed) [measurableSeed : MeasurableSpace Seed] (ξ : ℕ → Ω → Seed)
+    (seed_measurable : ∀ (t : ℕ), Measurable (ξ t)) (seed_independent : ProbabilityTheory.iIndepFun ξ μ)
+    (F : MeasureTheory.Filtration ℕ measurableΩ)
+    (pre_query : ∀ (t : ℕ), ↑F t = ⨆ i, MeasurableSpace.comap (ξ ↑i) measurableSeed) (G : E → Seed → E)
+    (query_measurable : ∀ (t : ℕ) (q : Ω → E), Measurable q → Measurable fun ω => G (q ω) (ξ t ω))
+    (noise :
+      ∀ (t : ℕ) (q : Ω → E),
+        Measurable q →
+          TimeUniformSGD.ConditionalNoise μ (↑F t) σ fun ω => G (q ω) (ξ t ω) - gradient objective.f (q ω)) :
+    TimeUniformSGD.ProblemInstance L R σ
+def TimeUniformSGD.ConditionalNoise.{uE, uΩ} : {E : Type uE} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℝ E] →
+      {Ω : Type uΩ} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → MeasurableSpace Ω → ℝ → (Ω → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω} [MeasurableSpace Ω] μ F σ Z =>
+  MeasureTheory.Integrable Z μ ∧
+    MeasureTheory.Integrable (fun ω => Real.exp (‖Z ω‖ ^ 2 / σ ^ 2)) μ ∧
+      (μ[Z | F] =ᵐ[μ] fun x => 0) ∧ ∀ᵐ (ω : Ω) ∂μ, μ[fun ω => Real.exp (‖Z ω‖ ^ 2 / σ ^ 2) | F] ω ≤ Real.exp 1
+def TimeUniformSGD.RestartStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (L R σ : ℝ),
+  0 < L →
+    0 < R →
+      0 < σ →
+        ∀ (P : TimeUniformSGD.ProblemInstance L R σ) (η : TimeUniformSGD.Schedule),
+          TimeUniformSGD.NonnegativeSchedule η →
+            ∀ (m : ℕ) (r : ℕ+) (γ : ℝ),
+              0 < γ →
+                γ ≤ 1 / (2 * L) →
+                  (∀ (t : ℕ), m ≤ t → t < m + ↑r → η t = γ) →
+                    ∀ (y : P.Ω → P.E),
+                      Measurable y →
+                        ∀ (δ : ℝ),
+                          0 < δ →
+                            δ < 1 →
+                              ∀ᵐ (ω : P.Ω) ∂P.μ,
+                                1 - δ ≤ P.μ[(TimeUniformSGD.restartEvent P η m r γ δ y).indicator fun x => 1 | ↑P.F m] ω
+@TimeUniformSGD.conditional_directional_mgf_scaled : ∀ {Ω : Type u_1} {E : Type u_2} {F mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] {σ : ℝ} {Z u : Ω → E},
+  F ≤ mΩ →
+    0 < σ →
+      TimeUniformSGD.ConditionalNoise μ F σ Z →
+        MeasureTheory.StronglyMeasurable u →
+          ∀ (lam : ℝ),
+            MeasureTheory.Integrable (fun ω => Real.exp (lam * inner ℝ (Z ω) (u ω) - 2 * σ ^ 2 * lam ^ 2 * ‖u ω‖ ^ 2))
+                μ ∧
+              ∀ᵐ (ω : Ω) ∂μ,
+                μ[fun ω => Real.exp (lam * inner ℝ (Z ω) (u ω) - 2 * σ ^ 2 * lam ^ 2 * ‖u ω‖ ^ 2) | F] ω ≤ 1
+@TimeUniformSGD.global_radius_process_bound : ∀ {Ω : Type u_1} {E : Type u_2} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] {𝒢 : MeasureTheory.Filtration ℕ mΩ} (D : ℕ → Ω → ℝ)
+  (v Z : ℕ → Ω → E) (η : ℕ → ℝ) {σ a Q C0 b lam β : ℝ},
+  0 < σ →
+    0 < a →
+      0 ≤ Q →
+        0 ≤ b →
+          0 < lam →
+            0 < β →
+              β < 1 →
+                (∀ (i : ℕ), 0 ≤ η i ∧ η i ≤ a) →
+                  (∀ (n : ℕ), ∑ i ∈ Finset.range n, η i ^ 2 ≤ Q) →
+                    MeasureTheory.Adapted 𝒢 D →
+                      MeasureTheory.StronglyAdapted 𝒢 v →
+                        (∀ (n : ℕ) (ω : Ω), ‖v n ω‖ ^ 2 ≤ 2 * D n ω) →
+                          (∀ (ω : Ω), D 0 ω ≤ C0) →
+                            (∀ (i : ℕ), MeasureTheory.StronglyMeasurable (Z i)) →
+                              (∀ (i : ℕ), TimeUniformSGD.ConditionalNoise μ (↑𝒢 i) σ (Z i)) →
+                                (∀ (n : ℕ) (ω : Ω),
+                                    D (n + 1) ω ≤ D n ω + η n ^ 2 / 2 * ‖Z n ω‖ ^ 2 - η n * inner ℝ (Z n ω) (v n ω)) →
+                                  C0 + (σ ^ 2 * Q / 2 + σ ^ 2 * a ^ 2 * Real.log (2 / β) / 2) +
+                                        (4 * σ ^ 2 * b * lam * Q + Real.log (2 / β) / lam) ≤
+                                      b →
+                                    ENNReal.ofReal (1 - β) ≤ μ {ω | ∀ (n : ℕ), D n ω ≤ b}
+@TimeUniformSGD.restart_measure : ∀ {L R σ : ℝ},
+  0 < L →
+    0 < R →
+      0 < σ →
+        ∀ (P : TimeUniformSGD.ProblemInstance L R σ) (η : TimeUniformSGD.Schedule),
+          TimeUniformSGD.NonnegativeSchedule η →
+            ∀ (m : ℕ) (r : ℕ+) {γ δ : ℝ},
+              0 < γ →
+                γ ≤ 1 / (2 * L) →
+                  (∀ (t : ℕ), m ≤ t → t < m + ↑r → η t = γ) →
+                    ∀ (y : P.Ω → P.E),
+                      Measurable y →
+                        0 < δ → δ < 1 → ENNReal.ofReal (1 - δ) ≤ P.μ (TimeUniformSGD.restartEvent P η m r γ δ y)
+@TimeUniformSGD.measure_countable_inter_lower : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] (A : ℕ → Set Ω) (p : ℕ → ℝ),
+  (∀ (i : ℕ), MeasurableSet (A i)) →
+    (∀ (i : ℕ), 0 ≤ p i) →
+      Summable p → (∀ (i : ℕ), ENNReal.ofReal (1 - p i) ≤ μ (A i)) → ENNReal.ofReal (1 - ∑' (i : ℕ), p i) ≤ μ (⋂ i, A i)
+def TimeUniformSGD.PrefixAbsorptionStatement.{uE, uΩ, uSeed} : Prop :=
+∀ (h : TimeUniformSGD.RateProfile),
+  TimeUniformSGD.AdmissibleProfile h →
+    TimeUniformSGD.DyadicSummable h →
+      ∀ (L R σ α : ℝ),
+        0 < L →
+          0 < R →
+            0 < σ →
+              0 < α →
+                α < 1 →
+                  0 < TimeUniformSGD.prefixMinimum h L R σ ∧
+                    ∀ (P : TimeUniformSGD.ProblemInstance L R σ),
+                      ∀ ω ∈ TimeUniformSGD.prefixRestartEvent P h α,
+                        ∀ (t : ℕ+),
+                          ↑t < TimeUniformSGD.prefixCut h L R σ →
+                            TimeUniformSGD.gap P (TimeUniformSGD.dyadicSchedule h L R σ) (↑t) ω ≤
+                              TimeUniformSGD.prefixConstant h L R σ α * TimeUniformSGD.cappedRate h t
+def TimeUniformSGD.prefixTimes : TimeUniformSGD.RateProfile → ℝ → ℝ → ℝ → Finset ℕ+ :=
+fun h L R σ => Finset.image (fun k => ⟨k + 1, ⋯⟩) (Finset.range (TimeUniformSGD.prefixCut h L R σ - 1))
+def TimeUniformSGD.prefixConstant : TimeUniformSGD.RateProfile → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun h L R σ α =>
+  (L * R ^ 2 / 2 +
+      TimeUniformSGD.epochNoiseConstant h (TimeUniformSGD.firstActiveEpoch h L R σ) α * R * σ *
+        TimeUniformSGD.epochRate h (TimeUniformSGD.firstActiveEpoch h L R σ)) /
+    TimeUniformSGD.prefixMinimum h L R σ
+def TimeUniformSGD.latterConstant : TimeUniformSGD.RateProfile → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun h L R σ α =>
+  (324 * TimeUniformSGD.scheduleScale h * Real.log (4 / α) +
+        (2 + √2) * TimeUniformSGD.epochNoiseConstant h (TimeUniformSGD.firstActiveEpoch h L R σ) α) *
+      R *
+    σ
+'TimeUniformSGD.scheduleWellDefined_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.scheduleCalibration_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.summabilityEpoch_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.epochConstants_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.confidenceAllocation_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.withinEpoch_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.epochPropagation_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.prefixAbsorption_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.constructiveSufficiency_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.sufficiency_proved' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,123 @@
+TimeUniformSGD.frontier_proved.{u_1, u_2, u_3} : TimeUniformSGD.FrontierStatement.{u_1, u_2, u_3}
+TimeUniformSGD.frontierSet_proved.{u_1, u_2, u_3} : TimeUniformSGD.FrontierSetStatement.{u_1, u_2, u_3}
+TimeUniformSGD.noSmallestProfile_proved.{u_1, u_2, u_3} : TimeUniformSGD.NoSmallestProfileStatement.{u_1, u_2, u_3}
+theorem TimeUniformSGD.frontier_proved.{uE, uΩ, uSeed} : TimeUniformSGD.FrontierStatement :=
+fun h hh =>
+  {
+    mp := fun ha =>
+      Exists.casesOn
+        (ha.right 1 1 1
+          (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+          (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+          (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false)))
+        fun η h_1 =>
+        And.casesOn h_1 fun hη hcov =>
+          Exists.casesOn
+            (hcov (1 / 2)
+              (Mathlib.Meta.NormNum.isNNRat_lt_true
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                (Mathlib.Meta.NormNum.isNNRat_div
+                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                    (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                (Eq.refl true))
+              (Mathlib.Meta.NormNum.isNNRat_lt_true
+                (Mathlib.Meta.NormNum.isNNRat_div
+                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                    (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                (Eq.refl true)))
+            fun C hC =>
+            And.casesOn (TimeUniformSGD.positive_capped_constant hh.left hC) fun hpos hb =>
+              TimeUniformSGD.necessity_proved 1 1 1
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+                (1 / 2)
+                (Mathlib.Meta.NormNum.isNNRat_lt_true
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                      (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                  (Eq.refl true))
+                (Mathlib.Meta.NormNum.isNNRat_lt_true
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                      (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                  (Eq.refl true))
+                h hh η hη (fun n => max C 1 * TimeUniformSGD.cappedRate h n) hb
+                (Exists.intro (max C 1)
+                  ⟨hpos,
+                    Exists.intro 1 fun n x =>
+                      mul_le_mul_of_nonneg_left (min_le_right 1 (TimeUniformSGD.rateEnvelope h n)) (LT.lt.le hpos)⟩),
+    mpr := TimeUniformSGD.sufficiency_proved h hh }
+theorem TimeUniformSGD.frontierSet_proved.{uE, uΩ, uSeed} : TimeUniformSGD.FrontierSetStatement :=
+Set.ext fun h =>
+  id
+    { mp := fun hh => ⟨hh.left, (TimeUniformSGD.frontier_proved h hh.left).mp hh⟩,
+      mpr := fun a => And.casesOn a fun hh hs => (TimeUniformSGD.frontier_proved h hh).mpr hs }
+theorem TimeUniformSGD.noSmallestProfile_proved.{uE, uΩ, uSeed} : TimeUniformSGD.NoSmallestProfileStatement :=
+fun h hh =>
+  have hs := (TimeUniformSGD.frontier_proved h hh.left).mp hh;
+  Exists.casesOn (TimeUniformSGD.SmallerProfile.exists_smaller_profile hh.left hs) fun g h_1 =>
+    And.casesOn h_1 fun hg right =>
+      And.casesOn right fun hgs hsmall => Exists.intro g ⟨(TimeUniformSGD.frontier_proved g hg).mpr hgs, hsmall⟩
+@TimeUniformSGD.positive_capped_constant : ∀ {L R σ α C : ℝ} {η : TimeUniformSGD.Schedule}
+  {h : TimeUniformSGD.RateProfile},
+  (∀ (n : ℕ+), 0 < h n) →
+    (TimeUniformSGD.UniformCoverage L R σ η α fun n => C * TimeUniformSGD.cappedRate h n) →
+      0 < max C 1 ∧ TimeUniformSGD.ValidBoundary L R σ η α fun n => max C 1 * TimeUniformSGD.cappedRate h n
+@TimeUniformSGD.SmallerProfile.exists_slow_weights : ∀ {a : ℕ → ℝ},
+  (∀ (n : ℕ), 0 ≤ a n) →
+    Summable a →
+      ∃ J,
+        StrictMono J ∧
+          (∀ (k : ℕ), ∑' (n : ℕ), a n - ∑ n ∈ Finset.range (J k), a n ≤ (1 / 2) ^ k / (↑k + 1) ^ 2) ∧
+            (∀ (n : ℕ), 0 < TimeUniformSGD.SmallerProfile.blockWeight J n) ∧
+              Monotone (TimeUniformSGD.SmallerProfile.blockWeight J) ∧
+                Filter.Tendsto (TimeUniformSGD.SmallerProfile.blockWeight J) Filter.atTop Filter.atTop ∧
+                  Summable fun n => TimeUniformSGD.SmallerProfile.blockWeight J n * a n
+@TimeUniformSGD.SmallerProfile.blockWeight_before_first : ∀ {J : ℕ → ℕ},
+  StrictMono J → ∀ {n : ℕ}, n < J 0 → TimeUniformSGD.SmallerProfile.blockWeight J n = 1
+@TimeUniformSGD.SmallerProfile.blockWeight_on_block : ∀ {J : ℕ → ℕ},
+  StrictMono J → ∀ {k n : ℕ}, J k ≤ n → n < J (k + 1) → TimeUniformSGD.SmallerProfile.blockWeight J n = ↑k + 2
+@TimeUniformSGD.SmallerProfile.runningMax_isLittleO : ∀ {r h : ℕ → ℝ},
+  (∀ (n : ℕ), 0 < r n) →
+    (∀ (n : ℕ), 0 < h n) →
+      (∃ N, ∀ (i j : ℕ), N ≤ i → i ≤ j → h i ≤ h j) →
+        Filter.Tendsto h Filter.atTop Filter.atTop →
+          r =o[Filter.atTop] h → TimeUniformSGD.SmallerProfile.runningMax r =o[Filter.atTop] h
+@TimeUniformSGD.SmallerProfile.exists_smaller_sequence : ∀ {h : ℕ → ℝ},
+  (∀ (n : ℕ), 0 < h n) →
+    (∃ N, ∀ (i j : ℕ), N ≤ i → i ≤ j → h i ≤ h j) →
+      (Summable fun n => 1 / h n ^ 2) →
+        ∃ g, (∀ (n : ℕ), 0 < g n) ∧ Monotone g ∧ (Summable fun n => 1 / g n ^ 2) ∧ g =o[Filter.atTop] h
+@TimeUniformSGD.SmallerProfile.exists_smaller_profile : ∀ {h : TimeUniformSGD.RateProfile},
+  TimeUniformSGD.AdmissibleProfile h →
+    TimeUniformSGD.DyadicSummable h →
+      ∃ g, TimeUniformSGD.AdmissibleProfile g ∧ TimeUniformSGD.DyadicSummable g ∧ g =o[Filter.atTop] h
+'TimeUniformSGD.constructiveSufficiency_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.sufficiency_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.necessity_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.frontier_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.frontierSet_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.noSmallestProfile_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeUniformSGD.SmallerProfile.exists_smaller_profile' depends on axioms: [propext, Classical.choice, Quot.sound]

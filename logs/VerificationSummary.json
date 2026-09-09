@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "build_requested": true,
+  "steps": [
+    {
+      "command": [
+        "python",
+        "scripts/audit_sources.py"
+      ],
+      "exit_status": 0,
+      "log": "logs/SourceCheck.log"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "log": "logs/FinalBuild.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/ProofAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/ProofAudit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/SufficiencyAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/SufficiencyAudit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/NecessityAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/NecessityAudit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/ModelQuantifierAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/ModelQuantifierAudit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/FrontierAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/FrontierAudit.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "reconnaissance/TargetAudit.lean"
+      ],
+      "exit_status": 0,
+      "log": "logs/TargetAudit.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_axiom_reports.py"
+      ],
+      "exit_status": 0,
+      "log": "logs/check_axiom_reports.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/audit_model_freeze.py"
+      ],
+      "exit_status": 0,
+      "log": "logs/audit_model_freeze.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/audit_manuscript_targets.py"
+      ],
+      "exit_status": 0,
+      "log": "logs/audit_manuscript_targets.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/audit_package.py",
+        "--working-tree"
+      ],
+      "exit_status": 0,
+      "log": "logs/PackageCheck.log"
+    }
+  ],
+  "module_search_path_check": {
+    "artifact_paths": 35,
+    "installed_toolchain_paths": 2,
+    "passed": true
+  }
+}

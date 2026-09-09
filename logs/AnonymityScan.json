@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "files_scanned": 127,
+  "findings": [],
+  "official_public_dependency_repositories": [
+    "leanprover-community/LeanSearchClient",
+    "leanprover-community/ProofWidgets4",
+    "leanprover-community/aesop",
+    "leanprover-community/batteries",
+    "leanprover-community/import-graph",
+    "leanprover-community/mathlib4",
+    "leanprover-community/plausible",
+    "leanprover-community/quote4",
+    "leanprover/lean4-cli"
+  ],
+  "ephemeral_lake_excluded": false,
+  "known_private_terms_supplied": true
+}
